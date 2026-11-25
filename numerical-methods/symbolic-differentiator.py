@@ -5,7 +5,7 @@ class Token:
         self.tvalue=tvalue
 
 
-Token_list = []
+token_list = []
 
 
 class Lexer:
@@ -51,16 +51,32 @@ class Lexer:
 
 
 """ write the pytests for the above (tests done) and also work on the parser and Evaluator func logic"""
+class Node:
+    def __init__(self,data):
+        self.parent=None
+        self.children=[]
+        self.data=data
 
-class Parser:
-    def __init__(self):
-        self.current_label=current_label
-        self.left_content=left_content
-        self.right_content=right_content
+    def insert_parent(self,parent):
+        if len(self.parent)==1:
+            raise ValueError("Error: Object can have only 1 parent")
+        elif len(self.parent)<1:
+            self.parent=parent
+            return "Insert accepted"
+    def insert_children(self,children):
+        if len(self.children==2):
+            raise ValueError("Error: List is full")
+        elif len(self.children)<2:
+            self.children.append(children)
+            return "Insert accepted"
+    def view_parent(self):
+        return self.parent
+    def view_children(self):
+        for child in self.children:
+            return child
 
-    def consume(self,Token_List):
-        while EOL!=True:
-            
+
+Tree=[]
 
 
 
