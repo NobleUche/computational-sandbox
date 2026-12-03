@@ -58,13 +58,13 @@ class Node:
         self.data=data
 
     def insert_parent(self,parent):
-        if len(self.parent)==1:
+        if len(self.parent)>=1:
             raise ValueError("Error: Object can have only 1 parent")
         elif len(self.parent)<1:
             self.parent=parent
             return "Insert accepted"
     def insert_children(self,children):
-        if len(self.children==2):
+        if len(self.children>=2):
             raise ValueError("Error: List is full")
         elif len(self.children)<2:
             self.children.append(children)
