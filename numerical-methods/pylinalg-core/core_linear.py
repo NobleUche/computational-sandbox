@@ -2,7 +2,7 @@
 # actions: will deduce matriz geometry, carry out proper elimination even with edge cases
 import math
 
-def lu_solve(A):
+def lu_solver(A):
     sqr_root_value=math.isqrt(len(A)) # to determine the column and row value
     if sqr_root_value **2 != len(A):
         return 1;
@@ -31,5 +31,10 @@ def elimination(A,L):
                     multiplier=A[index+columns]/A[index]
                     new_matrix[target_index]=A[target_index]-(multiplier*A[attack_index])
                     L[index+columns]=multiplier
+                elif A[pivot_index]==0:
+                    permutation(A)
+                    elimination(A,L)
     return 0;
 
+def permutation(A):
+    return 0;
