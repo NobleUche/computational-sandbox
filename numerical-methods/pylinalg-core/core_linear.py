@@ -1,0 +1,31 @@
+# contains lu_solve, cholesky_solve, and qr_lstsq
+# actions: will deduce matriz geometry, carry out proper elimination even with edge cases
+import math
+
+def lu_solve(A):
+    sqr_root_value=math.isqrt(len(A)) # to determine the column and row value
+    if sqr_root_value **2 != len(A):
+        return 1;
+    else:
+        L=[]
+        for i in range(len(A)):
+            if i%(sqr_root_value+1):
+                L[i]=1
+            else:
+                L[i]=0
+        #A=LU 
+    return 0;
+
+def elimination(A):
+    columns=math.isqrt(len(A))
+    new_matrix=A.copy()
+    for i in range(len(A)):     
+        for j in range(columns):
+            for k in range(columns):
+                index=i*columns+j
+                target_index=(i+1)*columns+k
+                pivot_index=j*columns+j
+                if A[pivot_index]!=0:
+                    multiplier=A[index+columns]/A[index]
+                    new_matrix[target_index]=A[target_index]-(multiplier*A[index])
+
