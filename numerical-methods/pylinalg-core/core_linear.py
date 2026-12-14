@@ -14,18 +14,22 @@ def lu_solve(A):
             else:
                 L[i]=0
         #A=LU 
+        elimination(A,L)
     return 0;
 
-def elimination(A):
+def elimination(A,L):
     columns=math.isqrt(len(A))
-    new_matrix=A.copy()
+    U=A.copy()
     for i in range(len(A)):     
         for j in range(columns):
             for k in range(columns):
-                index=i*columns+j
+                index=i*columns+i
+                attack_index=i*columns+k
                 target_index=(i+1)*columns+k
                 pivot_index=j*columns+j
                 if A[pivot_index]!=0:
                     multiplier=A[index+columns]/A[index]
-                    new_matrix[target_index]=A[target_index]-(multiplier*A[index])
+                    new_matrix[target_index]=A[target_index]-(multiplier*A[attack_index])
+                    L[index+columns]=multiplier
+    return 0;
 
