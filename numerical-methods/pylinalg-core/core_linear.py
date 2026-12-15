@@ -5,7 +5,7 @@ import math
 def lu_solver(A):
     sqr_root_value=math.isqrt(len(A)) # to determine the column and row value
     if sqr_root_value **2 != len(A):
-        return 1;
+        return 1
     else:
         L=[]
         for i in range(len(A)):
@@ -15,7 +15,7 @@ def lu_solver(A):
                 L[i]=0
         #A=LU 
         elimination(A,L)
-    return 0;
+    return 0
 
 def elimination(A,L):
     columns=math.isqrt(len(A))
@@ -29,12 +29,25 @@ def elimination(A,L):
                 pivot_index=j*columns+j
                 if A[pivot_index]!=0:
                     multiplier=A[index+columns]/A[index]
-                    new_matrix[target_index]=A[target_index]-(multiplier*A[attack_index])
+                    U[target_index]=A[target_index]-(multiplier*A[attack_index])
                     L[index+columns]=multiplier
                 elif A[pivot_index]==0:
-                    permutation(A)
-                    elimination(A,L)
-    return 0;
+                    permutation(A,L,pivot_index)
+                    elimination(A,L) # push to permutation so it's PA=LU
+    return 0
 
-def permutation(A):
-    return 0;
+def permutation(A,L,pivot_index):
+    columns=math.isqrt(len(A))
+    new_A=A.copy()
+    for i in range(len(A)):
+        for j in range(columns):
+            for k in range(columns):
+                next_row_index=(i+1)*columns+k
+                index= i*columns+j
+                if pivot_index!=0:
+                    #run diff algo here 
+                elif pivot_index==0:
+                    #run another algo here
+
+
+    return 0
