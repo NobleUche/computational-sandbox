@@ -14,39 +14,41 @@ def lu_solver(A):
             else:
                 L[i]=0
         #A=LU 
-        elimination(A,L)
+        permutation(A,L)
     return 0
 
 def elimination(A,L):
     columns=math.isqrt(len(A))
+    rows=math.isqrt(len(A))
     U=A.copy()
-    for i in range(len(A)):     
-        for j in range(columns):
+    for i in range(rows):     
+        for j in range(columns-1):
             for k in range(columns):
-                index=i*columns+i
-                attack_index=i*columns+k
-                target_index=(i+1)*columns+k
-                pivot_index=j*columns+j
-                if A[pivot_index]!=0:
-                    multiplier=A[index+columns]/A[index]
-                    U[target_index]=A[target_index]-(multiplier*A[attack_index])
-                    L[index+columns]=multiplier
-                elif A[pivot_index]==0:
-                    permutation(A,L,pivot_index)
-                    elimination(A,L) # push to permutation so it's PA=LU
+                pivot_index=i*columns+i
+                normal_index=i*columns+k
+                target_index=(j+1)*columns+k
+    
+                multiplier=A[pivot_index+columns]/A[pivot_index]
+                U[target_index]=A[target_index]-(multiplier*A[normal_index])
+                L[index+columns]=multiplier 
     return 0
 
-def permutation(A,L,pivot_index):
+def permutation(A,L):
     columns=math.isqrt(len(A))
+    rows=math.isqrt(len(A))
     new_A=A.copy()
-    for i in range(len(A)):
-        for j in range(columns):
+    for i in range(rows):
+        for j in range(columns-1):
             for k in range(columns):
-                next_row_index=(i+1)*columns+k
-                index= i*columns+j
-                if pivot_index!=0:
+                pivot_index=i*columns+i
+                next_row_index=(j+1)*columns+k
+                prev_row_index=(j-1)*columns+k
+                if A[pivot_index]!=0:
+                    elimination(A,L)
                     #run diff algo here 
-                elif pivot_index==0:
+                elif A[pivot_index]==0:
+                    
+
                     #run another algo here
 
 
